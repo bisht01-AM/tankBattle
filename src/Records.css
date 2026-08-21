@@ -1,0 +1,4 @@
+.records-screen { background: #1f8f45; color: #ff8a24; min-height: 100dvh; padding: 2rem; text-align: center; }
+.records-table { border-collapse: collapse; margin: 1.5rem auto; min-width: min(100%, 32rem); }
+.records-table th, .records-table td { border: 2px solid #ff8a24; padding: 1ch; width: max-content;}
+.records-screen button { color: #1f8f45; margin: 1%; width: 40%;}

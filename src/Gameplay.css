@@ -1,0 +1,12 @@
+#gameplay { min-height: 100dvh; overflow: hidden; position: relative; }
+#gameOn { background: rgb(0 0 0 / 60%); box-sizing: border-box; color: #fff; left: 0; mix-blend-mode: difference; pointer-events: none; position: fixed; text-align: center; top: 0; width: 100%; z-index: 100; }
+.tank { border: 3px solid #fff; height: 48px; position: absolute; transform: translate(-50%, -50%); width: 48px; z-index: 2; }
+.player-tank { background: #21c45b; }
+.enemy-tank { background: #e43d3d; }
+.tank.enlarged { animation: enlarge 1s ease-in-out; background: #ff7a00; }
+.tank.defeated { display: none; }
+.arrow { color: #fff; font-size: 1.75rem; line-height: 1; position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+.arrow-left { transform: translate(-50%, -50%) rotate(180deg); }
+.game-over { background: rgb(15 23 18 / 90%); border: 2px solid #f0bd58; color: #fff; left: 50%; padding: 2rem; position: fixed; text-align: center; top: 50%; transform: translate(-50%, -50%); z-index: 10; }
+.game-over button { margin: .5rem; }
+@keyframes enlarge { 50% { scale: 1.2; } }

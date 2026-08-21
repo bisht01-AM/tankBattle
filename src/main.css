@@ -1,0 +1,21 @@
+:root { font-family: Georgia, 'Times New Roman', serif; color: #f4edcf; background: #101713; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background-color: #108e36; }
+button, input { font: inherit; border-radius: 10%; padding: .75rem 1rem;  }
+button { background: #f0bd58; border: 0; color: #172018; cursor: pointer; }
+button:hover, button:focus-visible { background: #ffd979; outline: 2px solid #c4a310; outline-offset: 3px; }
+.app-shell { background: linear-gradient(135deg, #17251b, #253827 55%, #111712); min-height: 100dvh; padding: clamp(1rem, 4vw, 4rem); }
+.start-screen { margin: auto; max-width: 1100px; }
+.eyebrow { color: #f0bd58; font-size: .75rem; letter-spacing: .16em; margin: 0 0 .75rem; }
+.start-screen h1 { font-size: clamp(2.5rem, 8vw, 6rem); line-height: .95; margin: 0; max-width: 9ch; }
+.intro { color: #bfd0b2; font-size: 1.1rem; max-width: 34rem; }
+.start-form { align-items: end; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; max-width: 35rem; }
+.start-form label { flex-basis: 100%; font-size: .85rem; }
+.start-form input { background: #ddc23a; border: 2px solid transparent; color: #172018; min-height: 2.75rem; padding: .5rem .75rem; }
+.start-form input:focus { border-color: #f0bd58; outline: none; }
+@media (max-width: 500px) { .start-form input, .start-form button { flex: 1 1 100%; } }
+#winners{text-align: center; background-color: #e8b942; color: #172018;}
+#champ:hover {background-color: rgb(150, 212, 33); }
+img{width: 7cm;height: 5cm;}
+#gameplay { background-position: center; background-size: cover; color: white; min-height: 100dvh; padding: 1%; text-align: center; width: auto;}
+#gameOn {background-color: #108e36;text-align: center; color: #f3d139;}
