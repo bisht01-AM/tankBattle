@@ -41,6 +41,7 @@ function App() {
   const [hasStarted, setHasStarted] = useState(false)
   const [selectedMap, setSelectedMap] = useState<string | null>(null)
   const [showRecords, setShowRecords] = useState(false)
+  const [showTouchControls, setShowTouchControls] = useState(false)
 
   useEffect(() => {
     localStorage.setItem(RECORDS_STORAGE, JSON.stringify(records))
@@ -83,7 +84,7 @@ function App() {
   const sortedRecords = [...records].sort((first, second) => (second.time ?? -1) - (first.time ?? -1))
 
   if (selectedMap) {
-    return <Gameplay playerName={playerName} backgroundImage={selectedMap} onReturnHome={returnHome} onGameOver={saveRecord} />
+    return <Gameplay playerName={playerName} backgroundImage={selectedMap} showTouchControls={showTouchControls} onReturnHome={returnHome} onGameOver={saveRecord} />
   }
 
   if (showRecords) {
@@ -123,6 +124,40 @@ function App() {
       <br/>Instructions<hr/>Point at enemy<br/>Use arrow keys to move
       <br/>Dodge enemy attacks<hr/>
     </p>
+
+    <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', margin: '1rem 0' }}>
+      <button
+        type="button"
+        onClick={() => setShowTouchControls(false)}
+        style={{
+          background: !showTouchControls ? '#facc15' : '#e5e7eb',
+          border: 'none',
+          borderRadius: '8px',
+          color: '#111827',
+          fontWeight: 700,
+          padding: '0.75rem 1.25rem',
+          cursor: 'pointer',
+        }}
+      >
+        Use keyboard
+      </button>
+      <button
+        type="button"
+        onClick={() => setShowTouchControls(true)}
+        style={{
+          background: showTouchControls ? '#facc15' : '#e5e7eb',
+          border: 'none',
+          borderRadius: '8px',
+          color: '#111827',
+          fontWeight: 700,
+          padding: '0.75rem 1.25rem',
+          cursor: 'pointer',
+        }}
+      >
+        Show buttons
+      </button>
+    </div>
+
     <h3>Game maps</h3>
     <table>
       <tr><th colSpan={2}>Choose your destiny</th></tr>
@@ -135,7 +170,6 @@ function App() {
         <td><img src={mountainsImage} alt="Highlands" onClick={() => chooseMap(mountainsImage)} /></td>
       </tr>
     </table>
-   
   </div>}  
   
   </>

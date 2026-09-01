@@ -5,6 +5,7 @@ import './Gameplay.css'
 type GameplayProps = {
     playerName: string
     backgroundImage: string
+    showTouchControls: boolean
     onReturnHome: () => void
     onGameOver: (name: string, time: number) => void
 }
@@ -47,7 +48,7 @@ function createProjectile(id: number, startX: number, startY: number, targetX: n
     }
 }
 
-function Gameplay({ playerName, backgroundImage, onReturnHome, onGameOver }: GameplayProps) {
+function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome, onGameOver }: GameplayProps) {
     const [playerX, setPlayerX] = useState(8)
     const [playerY, setPlayerY] = useState(50)
     const [enemies, setEnemies] = useState<Enemy[]>([])
@@ -262,29 +263,101 @@ function Gameplay({ playerName, backgroundImage, onReturnHome, onGameOver }: Gam
         setRestartKey((key) => key + 1)
     }
 
+    const setMovementKey = (key: string, isPressed: boolean) => {
+        if (isPressed) {
+            keys.current.add(key)
+            return
+        }
+        keys.current.delete(key)
+    }
+
+    const handleControlPointer = (event: React.PointerEvent<HTMLButtonElement>, key: string, isPressed: boolean) => {
+        event.preventDefault()
+        event.stopPropagation()
+        setMovementKey(key, isPressed)
+    }
+
     return (
+        <>
             <main
-            id="gameplay"
-            onMouseMove={(event) => {
-                const bounds = event.currentTarget.getBoundingClientRect()
-                mouseAim.current = {
-                    x: ((event.clientX - bounds.left) / bounds.width) * 100,
-                    y: ((event.clientY - bounds.top) / bounds.height) * 100,
-                }
-            }}
-            style={{ backgroundImage: `url(${backgroundImage})` }}
-        >
-            <div id="gameOn">
-                <h3>TANK BATTLE</h3>
-                <p>{playerName} welcome to your survival thriller
-                   Time: {elapsedTime}s      Damage: {playerHits}/6</p>
-                
-            </div>
-            <div className={`tank player-tank${gameOver ? ' defeated' : ''}${playerEnlarged ? ' enlarged' : ''}`} style={{ left: `${playerX}%`, top: `${playerY}%` }} />
-            {enemies.map((enemy) => <div className={`tank enemy-tank${enemy.enlarged ? ' enlarged' : ''}`} key={enemy.id} style={{ left: `${enemy.x}%`, top: `${enemy.y}%` }} />)}
-            {projectiles.map((projectile) => <span className="arrow" key={projectile.id} style={{ left: `${projectile.x}%`, top: `${projectile.y}%`, transform: `translate(-50%, -50%) rotate(${Math.atan2(projectile.velocityY, projectile.velocityX) * 180 / Math.PI}deg)` }}>➜</span>)}
-            {gameOver && <div className="game-over"><h2>GAME OVER</h2><p>Your tank was destroyed.</p><button type="button" onClick={restart}>Restart</button><button type="button" onClick={onReturnHome}>Return home</button></div>}
-        </main>
+                id="gameplay"
+                onMouseMove={(event) => {
+                    const bounds = event.currentTarget.getBoundingClientRect()
+                    mouseAim.current = {
+                        x: ((event.clientX - bounds.left) / bounds.width) * 100,
+                        y: ((event.clientY - bounds.top) / bounds.height) * 100,
+                    }
+                }}
+                style={{ backgroundImage: `url(${backgroundImage})` }}
+            >
+                <div id="gameOn">
+                    <h3>TANK BATTLE</h3>
+                    <p>{playerName} welcome to your survival thriller
+                       Time: {elapsedTime}s      Damage: {playerHits}/6</p>
+                </div>
+                <div className={`tank player-tank${gameOver ? ' defeated' : ''}${playerEnlarged ? ' enlarged' : ''}`} style={{ left: `${playerX}%`, top: `${playerY}%` }} />
+                {enemies.map((enemy) => <div className={`tank enemy-tank${enemy.enlarged ? ' enlarged' : ''}`} key={enemy.id} style={{ left: `${enemy.x}%`, top: `${enemy.y}%` }} />)}
+                {projectiles.map((projectile) => <span className="arrow" key={projectile.id} style={{ left: `${projectile.x}%`, top: `${projectile.y}%`, transform: `translate(-50%, -50%) rotate(${Math.atan2(projectile.velocityY, projectile.velocityX) * 180 / Math.PI}deg)` }}>➜</span>)}
+                {gameOver && <div className="game-over"><h2>GAME OVER</h2><p>Your tank was destroyed.</p><button type="button" onClick={restart}>Restart</button><button type="button" onClick={onReturnHome}>Return home</button></div>}
+            </main>
+
+            {showTouchControls && (
+                <div className="touch-controls" aria-label="Tank controls">
+                    <div className="touch-row touch-row-single">
+                        <button
+                            type="button"
+                            className="touch-btn"
+                            aria-label="Move up"
+                            onPointerDown={(event) => handleControlPointer(event, 'ArrowUp', true)}
+                            onPointerUp={(event) => handleControlPointer(event, 'ArrowUp', false)}
+                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowUp', false)}
+                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowUp', false)}
+                            onPointerMove={(event) => event.stopPropagation()}
+                        >
+                            ↑
+                        </button>
+                    </div>
+                    <div className="touch-row">
+                        <button
+                            type="button"
+                            className="touch-btn"
+                            aria-label="Move left"
+                            onPointerDown={(event) => handleControlPointer(event, 'ArrowLeft', true)}
+                            onPointerUp={(event) => handleControlPointer(event, 'ArrowLeft', false)}
+                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowLeft', false)}
+                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowLeft', false)}
+                            onPointerMove={(event) => event.stopPropagation()}
+                        >
+                            ←
+                        </button>
+                        <button
+                            type="button"
+                            className="touch-btn"
+                            aria-label="Move down"
+                            onPointerDown={(event) => handleControlPointer(event, 'ArrowDown', true)}
+                            onPointerUp={(event) => handleControlPointer(event, 'ArrowDown', false)}
+                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowDown', false)}
+                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowDown', false)}
+                            onPointerMove={(event) => event.stopPropagation()}
+                        >
+                            ↓
+                        </button>
+                        <button
+                            type="button"
+                            className="touch-btn"
+                            aria-label="Move right"
+                            onPointerDown={(event) => handleControlPointer(event, 'ArrowRight', true)}
+                            onPointerUp={(event) => handleControlPointer(event, 'ArrowRight', false)}
+                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowRight', false)}
+                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowRight', false)}
+                            onPointerMove={(event) => event.stopPropagation()}
+                        >
+                            →
+                        </button>
+                    </div>
+                </div>
+            )}
+        </>
     )
 }
 
