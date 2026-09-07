@@ -71,9 +71,13 @@ function App() {
 
   function saveRecord(name: string, time: number) {
     setRecords((currentRecords) => {
-      const filledRecords = currentRecords.filter((record) => record.name && record.time !== null)
-      const sortedRecords = [...filledRecords, { name, time }].sort((first, second) => (second.time ?? -1) - (first.time ?? -1))
-      return [...sortedRecords, ...Array.from({ length: 20 }, () => ({ name: '', time: null as number | null }))].slice(0, 20)
+      const filledRecords = currentRecords.filter((record) =>
+         record.name && record.time !== null)
+      const sortedRecords = [...filledRecords, 
+        { name, time }].sort((first, second) => 
+          (second.time ?? -1) - (first.time ?? -1))
+      return [...sortedRecords, ...Array.from({ length: 20 }, () => 
+        ({ name: '', time: null as number | null }))].slice(0, 20)
     })
   }
 
@@ -81,14 +85,18 @@ function App() {
     setRecords(initialRecords)
   }
 
-  const sortedRecords = [...records].sort((first, second) => (second.time ?? -1) - (first.time ?? -1))
+  const sortedRecords = [...records].sort((first, second) => 
+    (second.time ?? -1) - (first.time ?? -1))
 
   if (selectedMap) {
-    return <Gameplay playerName={playerName} backgroundImage={selectedMap} showTouchControls={showTouchControls} onReturnHome={returnHome} onGameOver={saveRecord} />
+    return <Gameplay playerName={playerName} backgroundImage=
+    {selectedMap} showTouchControls={showTouchControls} onReturnHome=
+    {returnHome} onGameOver={saveRecord} />
   }
 
   if (showRecords) {
-    return <Records records={records} onBack={() => setShowRecords(false)} onReset={resetRecords} />
+    return <Records records={records} onBack={() => 
+      setShowRecords(false)} onReset={resetRecords} />
   }
   
   return (
@@ -112,7 +120,10 @@ function App() {
      <h2>TOP FIVE TANK MASTERS</h2><p>Welcome back</p>
     <table border={1} id="winners">
       <thead><tr><th>Player Name</th><th>Survival time(seconds)</th></tr></thead>
-          <tbody>{sortedRecords.slice(0, 5).map((record, index) => <tr id="champ" key={`${record.name}-${index}`} onClick={() => record.name && chooseWinner(record.name)}><td>{record.name}</td><td>{record.time}</td></tr>)}</tbody>
+          <tbody>{sortedRecords.slice(0, 5).map((record, index) => 
+            <tr id="champ" key={`${record.name}-${index}`} onClick={() => 
+            record.name && chooseWinner(record.name)}><td>{record.name}</td>
+            <td>{record.time}</td></tr>)}</tbody>
     </table>
     <button type="button" onClick={() => setShowRecords(true)}>View records</button>
      <p>Good luck soldier</p>
