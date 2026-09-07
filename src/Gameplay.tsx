@@ -35,7 +35,9 @@ const MAX_PLAYER_MOVE_TIME_MS = 8500
 const DIFFICULTY_STEP_MS = 100
 const SHOT_INTERVAL_MS = 2000
 
-function createProjectile(id: number, startX: number, startY: number, targetX: number, targetY: number, owner: Projectile['owner'], travelTimeMs: number): Projectile {
+function createProjectile(id: number, startX: number, 
+    startY: number, targetX: number, targetY: number, 
+    owner: Projectile['owner'], travelTimeMs: number): Projectile {
     const distance = Math.hypot(targetX - startX, targetY - startY) || 1
     const speed = 100 / (travelTimeMs / 100)
     return {
@@ -48,7 +50,8 @@ function createProjectile(id: number, startX: number, startY: number, targetX: n
     }
 }
 
-function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome, onGameOver }: GameplayProps) {
+function Gameplay({ playerName, backgroundImage, showTouchControls, 
+    onReturnHome, onGameOver }: GameplayProps) {
     const [playerX, setPlayerX] = useState(8)
     const [playerY, setPlayerY] = useState(50)
     const [enemies, setEnemies] = useState<Enemy[]>([])
@@ -115,8 +118,10 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
         let enemyTimer = 0
         const scheduleEnemy = () => {
             addEnemy()
-            enemyArrowTravelTime.current = Math.max(MIN_PROJECTILE_TRAVEL_MS, enemyArrowTravelTime.current - DIFFICULTY_STEP_MS)
-            playerMoveTime.current = Math.min(MAX_PLAYER_MOVE_TIME_MS, playerMoveTime.current + DIFFICULTY_STEP_MS)
+            enemyArrowTravelTime.current = Math.max(MIN_PROJECTILE_TRAVEL_MS, 
+                enemyArrowTravelTime.current - DIFFICULTY_STEP_MS)
+            playerMoveTime.current = Math.min(MAX_PLAYER_MOVE_TIME_MS, 
+                playerMoveTime.current + DIFFICULTY_STEP_MS)
             enemyTimer = window.setTimeout(scheduleEnemy, 15000)
         }
         enemyTimer = window.setTimeout(scheduleEnemy, 5000)
@@ -134,7 +139,8 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
             const playerTarget = playerHitIsAccurate
                 ? aim
                 : { x: aim.x + (Math.random() * 30 - 15), y: aim.y + (Math.random() * 30 - 15) }
-            const playerShot = createProjectile(nextId.current++, player.x, player.y, playerTarget.x, playerTarget.y, 'player', INITIAL_PROJECTILE_TRAVEL_MS)
+            const playerShot = createProjectile(nextId.current++, player.x, player.y, 
+                playerTarget.x, playerTarget.y, 'player', INITIAL_PROJECTILE_TRAVEL_MS)
             const aimedEnemy = enemiesRef.current.reduce<Enemy | undefined>((closest, enemy) => {
                 if (!closest) return enemy
                 const closestDistance = Math.hypot(closest.x - aim.x, closest.y - aim.y)
@@ -142,8 +148,7 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
                 return enemyDistance < closestDistance ? enemy : closest
             }, undefined)
             playerShot.targetId = aimedEnemy && Math.hypot(aimedEnemy.x - aim.x, aimedEnemy.y - aim.y) < 10
-                ? aimedEnemy.id
-                : undefined
+                ? aimedEnemy.id : undefined
             const enemyShots = enemiesRef.current.map((enemy) => {
                 const enemyHitIsAccurate = Math.random() < 0.4
                 return createProjectile(
@@ -222,12 +227,14 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
                     target.hits += 1
                     target.enlarged = true
                     window.setTimeout(() => {
-                        enemiesRef.current = enemiesRef.current.map((enemy) => enemy.id === target.id ? { ...enemy, enlarged: false } : enemy)
+                        enemiesRef.current = enemiesRef.current.map((enemy) => 
+                            enemy.id === target.id ? { ...enemy, enlarged: false } : enemy)
                         setEnemies(enemiesRef.current)
                     }, 1000)
                 } else if (hitPlayer) {
                     playerHit = true
-                } else if (projectile.x > -5 && projectile.x < 105 && projectile.y > -5 && projectile.y < 105) {
+                } else if (projectile.x > -5 && projectile.x < 105 && projectile.y > -5 && 
+                    projectile.y < 105) {
                     remainingProjectiles.push({
                         ...projectile,
                         x: projectile.x + projectile.velocityX,
@@ -271,7 +278,8 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
         keys.current.delete(key)
     }
 
-    const handleControlPointer = (event: React.PointerEvent<HTMLButtonElement>, key: string, isPressed: boolean) => {
+    const handleControlPointer = (event: React.PointerEvent<HTMLButtonElement>, 
+        key: string, isPressed: boolean) => {
         event.preventDefault()
         event.stopPropagation()
         setMovementKey(key, isPressed)
@@ -295,10 +303,23 @@ function Gameplay({ playerName, backgroundImage, showTouchControls, onReturnHome
                     <p>{playerName} welcome to your survival thriller
                        Time: {elapsedTime}s      Damage: {playerHits}/6</p>
                 </div>
-                <div className={`tank player-tank${gameOver ? ' defeated' : ''}${playerEnlarged ? ' enlarged' : ''}`} style={{ left: `${playerX}%`, top: `${playerY}%` }} />
-                {enemies.map((enemy) => <div className={`tank enemy-tank${enemy.enlarged ? ' enlarged' : ''}`} key={enemy.id} style={{ left: `${enemy.x}%`, top: `${enemy.y}%` }} />)}
-                {projectiles.map((projectile) => <span className="arrow" key={projectile.id} style={{ left: `${projectile.x}%`, top: `${projectile.y}%`, transform: `translate(-50%, -50%) rotate(${Math.atan2(projectile.velocityY, projectile.velocityX) * 180 / Math.PI}deg)` }}>➜</span>)}
-                {gameOver && <div className="game-over"><h2>GAME OVER</h2><p>Your tank was destroyed.</p><button type="button" onClick={restart}>Restart</button><button type="button" onClick={onReturnHome}>Return home</button></div>}
+                <div className={`tank player-tank${gameOver ? 
+                    ' defeated' : ''}${playerEnlarged ? ' enlarged' : ''}`} 
+                    style={{ left: `${playerX}%`, top: `${playerY}%` }} />
+                 {enemies.map((enemy) => <div className={`tank enemy-tank${enemy.enlarged ?
+                     ' enlarged' : ''}`} key={enemy.id} 
+                     style={{ left: `${enemy.x}%`, top: `${enemy.y}%` }} />)}
+                 {projectiles.map((projectile) => <span className="arrow" 
+                 key={projectile.id} style={{ left: `${projectile.x}%`, top: `${projectile.y}%`, 
+                 transform: `translate(-50%, -50%) 
+                 rotate(${Math.atan2(projectile.velocityY, projectile.velocityX) * 180 / Math.PI}deg)` }}>
+                    ➜</span>)}
+                 {gameOver && <div className="game-over">
+                    <h2>GAME OVER</h2><p>Your tank was destroyed.</p>
+                    <button type="button" onClick={restart}>
+                        Restart</button>
+                    <button type="button" onClick={onReturnHome}>Return home</button>
+                </div>}
             </main>
 
             {showTouchControls && (
