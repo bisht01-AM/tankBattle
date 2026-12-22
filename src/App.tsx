@@ -140,6 +140,7 @@ function App() {
       <button
         type="button"
         onClick={() => setShowTouchControls(false)}
+        aria-pressed={!showTouchControls}
         style={{
           background: !showTouchControls ? '#facc15' : '#e5e7eb',
           border: 'none',
@@ -155,6 +156,7 @@ function App() {
       <button
         type="button"
         onClick={() => setShowTouchControls(true)}
+        aria-pressed={showTouchControls}
         style={{
           background: showTouchControls ? '#facc15' : '#e5e7eb',
           border: 'none',

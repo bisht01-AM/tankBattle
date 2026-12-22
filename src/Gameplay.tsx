@@ -1,14 +1,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 import './Gameplay.css'
+import TouchScreen from './TouchScreen'
 
-type GameplayProps = {
+type GameplayProps = Readonly<{
     playerName: string
     backgroundImage: string
     showTouchControls: boolean
     onReturnHome: () => void
     onGameOver: (name: string, time: number) => void
-}
+}>
 
 type Enemy = {
     id: number
@@ -69,6 +70,7 @@ function Gameplay({ playerName, backgroundImage, showTouchControls,
     const playerHitsRef = useRef(0)
     const gameOverRef = useRef(false)
     const mouseAim = useRef({ x: 90, y: 50 })
+    const activeAimPointer = useRef<number | null>(null)
     const resultReported = useRef(false)
     const elapsedTimeRef = useRef(0)
     const playerNameRef = useRef(playerName)
@@ -278,24 +280,36 @@ function Gameplay({ playerName, backgroundImage, showTouchControls,
         keys.current.delete(key)
     }
 
-    const handleControlPointer = (event: React.PointerEvent<HTMLButtonElement>, 
-        key: string, isPressed: boolean) => {
-        event.preventDefault()
-        event.stopPropagation()
-        setMovementKey(key, isPressed)
+    const updateAim = (event: { currentTarget: HTMLElement; clientX: number; clientY: number }) => {
+        const bounds = event.currentTarget.getBoundingClientRect()
+        mouseAim.current = {
+            x: ((event.clientX - bounds.left) / bounds.width) * 100,
+            y: ((event.clientY - bounds.top) / bounds.height) * 100,
+        }
     }
 
     return (
-        <>
+        <div className={`game-layout${showTouchControls ? ' touch-enabled' : ''}`}>
             <main
                 id="gameplay"
                 onMouseMove={(event) => {
-                    const bounds = event.currentTarget.getBoundingClientRect()
-                    mouseAim.current = {
-                        x: ((event.clientX - bounds.left) / bounds.width) * 100,
-                        y: ((event.clientY - bounds.top) / bounds.height) * 100,
+                    updateAim(event)
+                }}
+                onPointerDown={(event) => {
+                    if (event.pointerType !== 'touch') return
+                    activeAimPointer.current = event.pointerId
+                    event.currentTarget.setPointerCapture(event.pointerId)
+                    updateAim(event)
+                }}
+                onPointerMove={(event) => {
+                    if (event.pointerId === activeAimPointer.current) updateAim(event)
+                }}
+                onPointerUp={(event) => {
+                    if (event.pointerId === activeAimPointer.current) {
+                        activeAimPointer.current = null
                     }
                 }}
+                onPointerCancel={() => { activeAimPointer.current = null }}
                 style={{ backgroundImage: `url(${backgroundImage})` }}
             >
                 <div id="gameOn">
@@ -322,64 +336,14 @@ function Gameplay({ playerName, backgroundImage, showTouchControls,
                 </div>}
             </main>
 
-            {showTouchControls && (
-                <div className="touch-controls" aria-label="Tank controls">
-                    <div className="touch-row touch-row-single">
-                        <button
-                            type="button"
-                            className="touch-btn"
-                            aria-label="Move up"
-                            onPointerDown={(event) => handleControlPointer(event, 'ArrowUp', true)}
-                            onPointerUp={(event) => handleControlPointer(event, 'ArrowUp', false)}
-                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowUp', false)}
-                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowUp', false)}
-                            onPointerMove={(event) => event.stopPropagation()}
-                        >
-                            ↑
-                        </button>
-                    </div>
-                    <div className="touch-row">
-                        <button
-                            type="button"
-                            className="touch-btn"
-                            aria-label="Move left"
-                            onPointerDown={(event) => handleControlPointer(event, 'ArrowLeft', true)}
-                            onPointerUp={(event) => handleControlPointer(event, 'ArrowLeft', false)}
-                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowLeft', false)}
-                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowLeft', false)}
-                            onPointerMove={(event) => event.stopPropagation()}
-                        >
-                            ←
-                        </button>
-                        <button
-                            type="button"
-                            className="touch-btn"
-                            aria-label="Move down"
-                            onPointerDown={(event) => handleControlPointer(event, 'ArrowDown', true)}
-                            onPointerUp={(event) => handleControlPointer(event, 'ArrowDown', false)}
-                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowDown', false)}
-                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowDown', false)}
-                            onPointerMove={(event) => event.stopPropagation()}
-                        >
-                            ↓
-                        </button>
-                        <button
-                            type="button"
-                            className="touch-btn"
-                            aria-label="Move right"
-                            onPointerDown={(event) => handleControlPointer(event, 'ArrowRight', true)}
-                            onPointerUp={(event) => handleControlPointer(event, 'ArrowRight', false)}
-                            onPointerLeave={(event) => handleControlPointer(event, 'ArrowRight', false)}
-                            onPointerCancel={(event) => handleControlPointer(event, 'ArrowRight', false)}
-                            onPointerMove={(event) => event.stopPropagation()}
-                        >
-                            →
-                        </button>
-                    </div>
-                </div>
-            )}
-        </>
-    )
-}
-
+            {showTouchControls && <TouchScreen
+                onMovementChange={(movementKeys) => {
+                    for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) {
+                        setMovementKey(key, movementKeys.includes(key))
+                    }
+                }}
+            />}
+        </div> 
+        )
+    }
 export default Gameplay

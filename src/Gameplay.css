@@ -1,17 +1,33 @@
 #gameplay { min-height: 100dvh; overflow: hidden; position: relative; }
-#gameOn { background: rgb(0 0 0 / 60%); box-sizing: border-box; color: #fff; left: 0; mix-blend-mode: difference; pointer-events: none; position: fixed; text-align: center; top: 0; width: 100%; z-index: 100; }
-.tank { border: 3px solid #fff; height: 48px; position: absolute; transform: translate(-50%, -50%); width: 48px; z-index: 2; }
+.game-layout.touch-enabled { display: grid; grid-template-columns: 
+    minmax(88px, 30fr) minmax(0, 70fr); height: 100dvh; min-height: 0; 
+    overflow: hidden; width: 100%; }
+.game-layout.touch-enabled #gameplay { grid-column: 2; grid-row: 1; height: 100%; 
+    min-height: 0; min-width: 0; touch-action: none; width: 100%; }
+.game-layout.touch-enabled #gameOn { position: absolute; }
+#gameOn { background: rgb(0 0 0 / 60%); box-sizing: border-box; color: #fff; 
+    left: 0; mix-blend-mode: difference; pointer-events: none; position: fixed; 
+    text-align: center; top: 0; width: 100%; z-index: 100; }
+.tank { border: 3px solid #fff; height: 48px; position: absolute; 
+    transform: translate(-50%, -50%); width: 48px; z-index: 2; }
 .player-tank { background: #21c45b; }
 .enemy-tank { background: #e43d3d; }
 .tank.enlarged { animation: enlarge 1s ease-in-out; background: #ff7a00; }
 .tank.defeated { display: none; }
-.arrow { color: #fff; font-size: 1.75rem; line-height: 1; position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+.arrow { color: #fff; font-size: 1.75rem; line-height: 1; position: absolute; 
+    transform: translate(-50%, -50%); z-index: 3; }
 .arrow-left { transform: translate(-50%, -50%) rotate(180deg); }
-.touch-controls { bottom: 1.2rem; left: 50%; position: fixed; transform: translateX(-50%); z-index: 20; }
-.touch-row { display: flex; gap: .75rem; justify-content: center; }
-.touch-row-single { margin-bottom: .75rem; }
-.touch-btn { align-items: center; background: #facc15; border: 3px solid #d4a10b; border-radius: 12px; box-shadow: 0 6px 0 rgb(212 161 11 / 85%); color: #111827; cursor: pointer; display: inline-flex; font-size: 2rem; font-weight: 700; height: 64px; justify-content: center; user-select: none; width: 64px; }
-.touch-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgb(212 161 11 / 85%); }
-.game-over { background: rgb(15 23 18 / 90%); border: 2px solid #f0bd58; color: #fff; left: 50%; padding: 2rem; position: fixed; text-align: center; top: 50%; transform: translate(-50%, -50%); z-index: 10; }
+.touch-controls { align-items: center; background: #18251d; display: flex; 
+    grid-column: 1; grid-row: 1; height: 100%; justify-content: center; 
+    min-width: 0; width: 100%; }
+.joystick { aspect-ratio: 1; background: radial-gradient(circle, #34483a 0 48%, #25372a 50% 68%, #18251d 70%); 
+    border: 2px solid #87977d; border-radius: 50%; position: relative; 
+    touch-action: none; user-select: none; width: min(90%, 90dvh); }
+.joystick-knob { aspect-ratio: 1; background: #f0bd58; border: 3px solid #ffe3a2; 
+    border-radius: 50%; box-shadow: 0 3px 8px rgb(0 0 0 / 45%); height: 36%; 
+    position: absolute; transform: translate(-50%, -50%); width: 36%; }
+.game-over { background: rgb(15 23 18 / 90%); border: 2px solid #f0bd58; 
+    color: #fff; left: 50%; padding: 2rem; position: fixed; text-align: center; 
+    top: 50%; transform: translate(-50%, -50%); z-index: 10; }
 .game-over button { margin: .5rem; }
 @keyframes enlarge { 50% { scale: 1.2; } }
